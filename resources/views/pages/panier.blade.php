@@ -64,10 +64,10 @@
                                     p-5 flex gap-5 items-center">
 
                             {{-- Image --}}
-                            src="{{ $item['image_url'] ?? asset('images/produits/' . basename($item['image'] ?? '')) }}"
-                            alt="{{ $item['nom'] }}"
-                            class="w-20 h-20 rounded-xl object-cover flex-shrink-0
-                                        border border-beige-200">
+                            <img src="{{ $item['image_url'] ?? asset('images/produits/' . basename($item['image'] ?? '')) }}"
+                                alt="{{ $item['nom'] }}"
+                                class="w-20 h-20 rounded-xl object-cover flex-shrink-0
+                                            border border-beige-200">
 
                             {{-- Infos --}}
                             <div class="flex-1 min-w-0">

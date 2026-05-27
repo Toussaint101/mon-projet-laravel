@@ -9,11 +9,9 @@
             {{-- Image principale --}}
             <div class="sticky top-8">
                 <div class="relative rounded-2xl overflow-hidden bg-beige-100" style="height: 480px;">
-                    src="{{ $produit->image_url }}"
-
-                    alt="{{ $produit->nom }}"
-                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                    onerror="this.src='https://placehold.co/600x600/f9edcc/d4891a?text={{ urlencode($produit->nom) }}'">
+                    <img src="{{ $produit->image_url }}" alt="{{ $produit->nom }}"
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        onerror="this.src='https://placehold.co/600x600/f9edcc/d4891a?text={{ urlencode($produit->nom) }}'">
 
                     {{-- Badge catégorie --}}
                     @if ($produit->category)

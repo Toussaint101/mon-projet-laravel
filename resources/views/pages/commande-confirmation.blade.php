@@ -55,7 +55,7 @@
                 <div class="space-y-3">
                     @foreach ($commande->produits as $produit)
                         <div class="flex items-center gap-4">
-                            <img src="{{ $produit->image }}" alt="{{ $produit->nom }}"
+                            <img src="{{ $produit->image_url }}" alt="{{ $produit->nom }}"
                                 class="w-14 h-14 rounded-xl object-cover">
                             <div class="flex-1">
                                 <p class="font-semibold">{{ $produit->nom }}</p>

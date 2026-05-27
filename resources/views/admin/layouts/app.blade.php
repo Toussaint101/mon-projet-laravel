@@ -122,9 +122,16 @@
         {{-- Main content --}}
         <main class="flex-1 p-8">
             {{-- Header --}}
-            <div class="mb-8">
-                <h1 class="text-3xl font-bold text-gray-900 mb-2">@yield('title')</h1>
-                <p class="text-gray-600">@yield('subtitle')</p>
+            <div class="mb-8 flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">@yield('title')</h1>
+                    <p class="text-gray-600">@yield('subtitle')</p>
+                </div>
+                @hasSection('actions')
+                    <div class="flex gap-3">
+                        @yield('actions')
+                    </div>
+                @endif
             </div>
 
             @yield('content')

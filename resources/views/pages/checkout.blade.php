@@ -86,9 +86,9 @@
                         <div class="space-y-4">
                             @foreach ($items as $item)
                                 <div class="flex items-center gap-4 py-3 border-b border-gray-50 last:border-0">
-                                    <img src="{{ $item['image'] ? (Str::startsWith($item['image'], 'http') ? $item['image'] : asset($item['image'])) : '' }}"
-                                        onerror="this.src='https://picsum.photos/seed/1/60/60'">
-                                    class="w-16 h-16 rounded-2xl object-cover flex-shrink-0">
+                                    <img src="{{ $item['image'] ? (Str::startsWith($item['image'], 'http') ? $item['image'] : asset('storage/' . $item['image'])) : 'https://picsum.photos/seed/1/60/60' }}"
+                                        onerror="this.src='https://picsum.photos/seed/1/60/60'"
+                                        class="w-16 h-16 rounded-2xl object-cover flex-shrink-0">
                                     <div class="flex-1">
                                         <p class="font-semibold text-gray-900">{{ $item['nom'] }}</p>
                                         <p class="text-sm text-gray-400">

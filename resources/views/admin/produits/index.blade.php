@@ -28,8 +28,7 @@
                     <tr class="hover:bg-gray-50 transition">
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
-                                <img src="{{ $produit->image ? (Str::startsWith($produit->image, 'http') ? $produit->image : asset('storage/' . $produit->image)) : 'https://picsum.photos/id/292/60/60' }}"
-                                    class="w-12 h-12 rounded-xl object-cover">
+                                <img src="{{ $produit->image_url }}" class="w-12 h-12 rounded-xl object-cover">
                                 <div>
                                     <p class="font-semibold text-gray-900">{{ $produit->nom }}</p>
                                     <p class="text-xs text-gray-400">{{ $produit->slug }}</p>

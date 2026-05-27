@@ -7,11 +7,9 @@
 
     {{-- Image --}}
     <div class="relative overflow-hidden h-56">
-        src="{{ $produit->image_url }}"
-
-        alt="{{ $produit->nom }}"
-        class="w-full h-full object-cover group-hover:scale-105
-                    transition-transform duration-500">
+        <img src="{{ $produit->image_url }}" alt="{{ $produit->nom }}"
+            class="w-full h-full object-cover group-hover:scale-105
+                        transition-transform duration-500">
 
         {{-- Badge catégorie --}}
         @if ($produit->category)

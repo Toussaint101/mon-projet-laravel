@@ -48,6 +48,22 @@ class Produit extends Model
         return number_format($this->prix, 0, ',', ' ') . ' Ar';
     }
 
+    // Accessor : URL de l'image
+    public function getImageUrlAttribute(): string
+    {
+        if (!$this->image) {
+            return 'https://picsum.photos/400/300?random=' . $this->id;
+        }
+
+        // Si c'est déjà une URL externe
+        if (str_starts_with($this->image, 'http')) {
+            return $this->image;
+        }
+
+        // Convertir le chemin relatif en URL complète
+        return asset('storage/' . $this->image);
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

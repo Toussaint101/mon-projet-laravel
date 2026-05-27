@@ -13,8 +13,7 @@
                 <div class="w-full max-w-[340px] bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition">
 
                     <!-- Image -->
-                    <img src="{{ $produit->image ?? 'https://picsum.photos/id/1015/600/400' }}" alt="{{ $produit->nom }}"
-                        class="w-full h-64 object-cover">
+                    <img src="{{ $produit->image_url }}" alt="{{ $produit->nom }}" class="w-full h-64 object-cover">
 
                     <div class="p-6">
 
