@@ -23,11 +23,11 @@
                 'annulée' => 'bg-red-100 text-red-600',
             ];
             $labels = [
-                'en_attente' => '⏳ En attente',
-                'payée' => '💳 Payée',
-                'expédiée' => '🚚 Expédiée',
-                'livrée' => '✅ Livrée',
-                'annulée' => '❌ Annulée',
+                'en_attente' => '<i class="fas fa-hourglass-half"></i> En attente',
+                'payée' => '<i class="fas fa-credit-card"></i> Payée',
+                'expédiée' => '<i class="fas fa-truck"></i> Expédiée',
+                'livrée' => '<i class="fas fa-box-open"></i> Livrée',
+                'annulée' => '<i class="fas fa-times-circle"></i> Annulée',
             ];
         @endphp
 

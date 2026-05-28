@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'FromaMalagas — Fromages Artisanaux de Madagascar')</title>
+    <title>@yield('title', 'FromaGasy — Fromages Artisanaux de Madagascar')</title>
     <meta name="description" content="@yield('description', 'Fromages artisanaux fabriqués à Madagascar avec passion. Livraison à Antananarivo.')">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -116,14 +117,14 @@
                                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0
-                                                                                                             002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0
-                                                                                                             001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0
-                                                                                                             00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724
-                                                                                                             0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724
-                                                                                                             1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724
-                                                                                                             1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724
-                                                                                                             1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608
-                                                                                                             2.296.07 2.572-1.065z" />
+                                                                                                                     002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0
+                                                                                                                     001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0
+                                                                                                                     00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724
+                                                                                                                     0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724
+                                                                                                                     1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724
+                                                                                                                     1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724
+                                                                                                                     1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608
+                                                                                                                     2.296.07 2.572-1.065z" />
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                     </svg>
@@ -138,7 +139,7 @@
                                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round"
                                             d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0
-                                                                                                             00-7 7h14a7 7 0 00-7-7z" />
+                                                                                                                     00-7 7h14a7 7 0 00-7-7z" />
                                     </svg>
                                     Mon compte
                                 </a>
@@ -153,7 +154,7 @@
                                     stroke="currentColor" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0
-                                                                                                         01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                                                                                                 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                                 </svg>
                                 <span class="hidden lg:inline">Déconnexion</span>
                             </button>
@@ -168,7 +169,7 @@
                                 stroke="currentColor" stroke-width="1.8">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0
-                                                                                                     01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                                                                                                             01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                             </svg>
                             Se connecter
                         </a>
@@ -239,15 +240,17 @@
             @if (session('success'))
                 <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 4000)"
                     class="flex items-center justify-between bg-green-50 border border-green-200 text-green-700 rounded-2xl px-5 py-3 text-sm animate-fade-in">
-                    <span>✅ {{ session('success') }}</span>
-                    <button @click="show = false" class="text-green-400 hover:text-green-600 ml-4">✕</button>
+                    <span><i class="fas fa-check-circle"></i> {{ session('success') }}</span>
+                    <button @click="show = false" class="text-green-400 hover:text-green-600 ml-4"><i
+                            class="fas fa-times"></i></button>
                 </div>
             @endif
             @if (session('error'))
                 <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)"
                     class="flex items-center justify-between bg-red-50 border border-red-200 text-red-600 rounded-2xl px-5 py-3 text-sm animate-fade-in">
-                    <span>❌ {{ session('error') }}</span>
-                    <button @click="show = false" class="text-red-400 hover:text-red-600 ml-4">✕</button>
+                    <span><i class="fas fa-exclamation-circle"></i> {{ session('error') }}</span>
+                    <button @click="show = false" class="text-red-400 hover:text-red-600 ml-4"><i
+                            class="fas fa-times"></i></button>
                 </div>
             @endif
         </div>
@@ -312,7 +315,7 @@
                             <span>contact@fromalagasy.com</span>
                         </li>
                         <li class="flex items-center gap-2">
-                            <span class="text-primary-400">🕐</span>
+                            <span class="text-primary-400"><i class="fas fa-clock"></i></span>
                             <span>Lun–Sam : 8h–18h</span>
                         </li>
                     </ul>
@@ -322,7 +325,7 @@
             <div
                 class="border-t border-brun-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-brun-500">
                 <p>&copy; {{ date('Y') }} FromaGasy. Tous droits réservés.</p>
-                <p>Fait avec ❤️ à Madagascar 🇲🇬</p>
+                <p>Fait avec <i class="fas fa-heart text-red-500"></i> à Madagascar <i class="fas fa-flag"></i></p>
             </div>
         </div>
     </footer>

@@ -38,7 +38,7 @@
                 <button type="submit"
                     class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold
                            py-4 rounded-2xl transition text-base">
-                    ✅ J'ai confirmé le paiement
+                    <i class="fas fa-check-circle"></i> J'ai confirmé le paiement
                 </button>
             </form>
 

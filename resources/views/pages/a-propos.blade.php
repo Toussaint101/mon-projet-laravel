@@ -10,7 +10,7 @@
                 Fabricants de fromages artisanaux à Madagascar<br>
                 <span class="text-primary-600 ">Passion • Qualité • Terroir</span>
             </p>
-            <p>Depuis 2023, FromaMalagas produit des fromages artisanaux avec le lait des fermes d’Antananarivo et des Hauts
+            <p>Depuis 2023, FromaGasy produit des fromages artisanaux avec le lait des fermes d'Antananarivo et des Hauts
                 Plateaux. Chaque fromage est fabriqué à la main selon les méthodes traditionnelles françaises tout en
                 valorisant les ressources locales.</p>
             <p>Notre engagement : vous offrir des produits 100 % naturels, sans conservateurs, et soutenir les éleveurs

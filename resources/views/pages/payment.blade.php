@@ -6,7 +6,7 @@
         <div class="text-center mb-8">
             <h1 class="text-3xl font-bold text-gray-900">Paiement Mobile</h1>
             <p class="text-gray-400 mt-1">Commande <span
-                    class="font-semibold text-orange-600">#{{ str_pad($commande->id, 5, '0', STR_PAD_LEFT) }}</span></p>
+                    class="font-semibold text-primary-500">#{{ str_pad($commande->id, 5, '0', STR_PAD_LEFT) }}</span></p>
             <p class="text-2xl font-bold text-gray-900 mt-2">{{ number_format($total, 0, ',', ' ') }} Ar</p>
         </div>
 
@@ -94,12 +94,12 @@
                 </div>
                 <div class="flex justify-between font-bold text-gray-900 border-t pt-2 mt-2">
                     <span>Montant à payer</span>
-                    <span class="text-orange-600">{{ number_format($total, 0, ',', ' ') }} Ar</span>
+                    <span class="text-primary-500">{{ number_format($total, 0, ',', ' ') }} Ar</span>
                 </div>
             </div>
 
             <button type="submit"
-                class="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold
+                class="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold
                        py-4 rounded-2xl transition text-base">
                 Continuer →
             </button>

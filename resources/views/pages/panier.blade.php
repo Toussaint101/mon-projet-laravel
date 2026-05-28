@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Mon Panier - FromaMalagas')
+@section('title', 'Mon Panier - FromaGasy')
 
 @section('content')
     <div class="max-w-5xl mx-auto px-6 py-12">
@@ -64,7 +64,17 @@
                                     p-5 flex gap-5 items-center">
 
                             {{-- Image --}}
-                            <img src="{{ $item['image_url'] ?? asset('images/produits/' . basename($item['image'] ?? '')) }}"
+                            @php
+                                $imageUrl = $item['image'] ?? null;
+                                if ($imageUrl && !str_starts_with($imageUrl, 'http')) {
+                                    $imageUrl = asset('storage/' . $imageUrl);
+                                } elseif (!$imageUrl) {
+                                    $imageUrl =
+                                        'https://picsum.photos/400/300?random=' . ($item['produit_id'] ?? rand());
+                                }
+                            @endphp
+                            <img src="{{ $imageUrl }}"
+                                onerror="this.src='https://picsum.photos/400/300?random={{ $item['produit_id'] ?? rand() }}'"
                                 alt="{{ $item['nom'] }}"
                                 class="w-20 h-20 rounded-xl object-cover flex-shrink-0
                                             border border-beige-200">
@@ -184,7 +194,7 @@
 
                         @auth
                             <a href="{{ route('checkout.create') }}"
-                                class="block text-center bg-orange-600 hover:bg-orange-700 text-white py-4 rounded-2xl font-semibold transition">
+                                class="block text-center bg-primary-500 hover:bg-primary-600 text-white py-4 rounded-2xl font-semibold transition">
                                 Passer commande →
                             </a>
                         @else

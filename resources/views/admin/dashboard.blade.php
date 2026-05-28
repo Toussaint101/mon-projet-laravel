@@ -1,7 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Tableau de bord')
-@section('subtitle', 'Vue d\'ensemble de FromaMalagas')
+@section('subtitle', 'Vue d\'ensemble de FromaGasy')
 
 @section('content')
 
@@ -10,7 +10,8 @@
         <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Commandes</p>
             <p class="text-3xl font-bold text-gray-900">{{ $stats['total_commandes'] }}</p>
-            <p class="text-xs text-[#D99018] mt-1">⏳ {{ $stats['commandes_en_attente'] }} en attente</p>
+            <p class="text-xs text-[#D99018] mt-1"><i class="fas fa-hourglass-half"></i> {{ $stats['commandes_en_attente'] }}
+                en attente</p>
         </div>
         <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Produits</p>
@@ -93,7 +94,8 @@
                         <p class="text-xs text-gray-600 line-clamp-2">{{ $contact->message }}</p>
                     </div>
                 @empty
-                    <p class="px-6 py-8 text-center text-gray-500 text-sm">✅ Aucun message non lu</p>
+                    <p class="px-6 py-8 text-center text-gray-500 text-sm"><i class="fas fa-check-circle"></i> Aucun message
+                        non lu</p>
                 @endforelse
             </div>
         </div>

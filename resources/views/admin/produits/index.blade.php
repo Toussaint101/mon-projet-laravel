@@ -5,7 +5,7 @@
 
 @section('actions')
     <a href="{{ route('admin.produits.create') }}"
-        class="bg-orange-600 hover:bg-orange-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition">
+        class="bg-primary-500 hover:bg-primary-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition">
         + Nouveau produit
     </a>
 @endsection
@@ -36,7 +36,7 @@
                             </div>
                         </td>
                         <td class="px-4 py-4">
-                            <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-medium">
+                            <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-xs font-medium">
                                 {{ $produit->category->nom ?? '—' }}
                             </span>
                         </td>
@@ -44,21 +44,21 @@
                             {{ number_format($produit->prix, 0, ',', ' ') }} Ar
                         </td>
                         <td class="px-4 py-4">
-                            <span class="font-medium {{ $produit->stock > 5 ? 'text-green-600' : 'text-red-500' }}">
+                            <span class="font-medium {{ $produit->stock > 5 ? 'text-green-600' : 'text-primary-500' }}">
                                 {{ $produit->stock }}
                             </span>
                         </td>
                         <td class="px-4 py-4">
                             <div class="flex items-center gap-2 justify-end">
                                 <a href="{{ route('admin.produits.edit', $produit) }}"
-                                    class="bg-gray-100 hover:bg-orange-100 hover:text-orange-600 px-3 py-2 rounded-xl text-xs font-medium transition">
+                                    class="bg-gray-100 hover:bg-primary-100 hover:text-primary-600 px-3 py-2 rounded-xl text-xs font-medium transition">
                                     ✏️ Modifier
                                 </a>
                                 <form action="{{ route('admin.produits.destroy', $produit) }}" method="POST"
                                     onsubmit="return confirm('Supprimer ce produit ?')">
                                     @csrf @method('DELETE')
                                     <button
-                                        class="bg-gray-100 hover:bg-red-100 hover:text-red-600 px-3 py-2 rounded-xl text-xs font-medium transition">
+                                        class="bg-gray-100 hover:bg-primary-100 hover:text-primary-600 px-3 py-2 rounded-xl text-xs font-medium transition">
                                         🗑 Supprimer
                                     </button>
                                 </form>
@@ -69,7 +69,7 @@
                     <tr>
                         <td colspan="5" class="px-6 py-16 text-center text-gray-400">
                             Aucun produit. <a href="{{ route('admin.produits.create') }}"
-                                class="text-orange-600 hover:underline">Créer le premier</a>
+                                class="text-primary-600 hover:underline">Créer le premier</a>
                         </td>
                     </tr>
                 @endforelse

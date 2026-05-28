@@ -20,6 +20,6 @@ class ContactController extends Controller
 
         return redirect()
             ->route('contact.create')
-            ->with('success', 'Votre message a été envoyé ! Nous vous répondrons très vite. 🧀');
+            ->with('success', 'Votre message a été envoyé ! Nous vous répondrons très vite.');
     }
 }

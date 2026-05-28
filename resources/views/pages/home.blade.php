@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'FromaMalagas — Le goût authentique du fromage artisanal')
+@section('title', 'FromaGasy — Le goût authentique du fromage artisanal')
 
 @section('content')
 
@@ -8,7 +8,7 @@
     <section class="relative min-h-screen flex items-center overflow-hidden">
         {{-- Background --}}
         <div class="absolute inset-0">
-            <img src="{{ asset('images/hero-fromage.jpg') }}" alt="Fromages artisanaux FromaMalagas"
+            <img src="{{ asset('images/hero-fromage.jpg') }}" alt="Fromages artisanaux FromaGasy"
                 class="w-full h-full object-cover"> alt="Fromages artisanaux"
             class="w-full h-full object-cover">
             <div class="absolute inset-0"
@@ -20,7 +20,7 @@
             <div class="max-w-2xl animate-fade-in">
                 <span
                     class="inline-block bg-terracotta-500/20 border border-terracotta-400/40 text-terracotta-300 text-xs font-semibold px-4 py-2 rounded-full mb-6 uppercase tracking-widest text-gray-300">
-                    🇲🇬 Artisanat Malgache
+                    <i class="fas fa-flag"></i> Artisanat Malgache
                 </span>
 
                 <h1 class="font-serif text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
@@ -151,7 +151,7 @@
 
                 <div
                     class="text-center p-8 bg-white rounded-2xl shadow-sm border border-beige-200 hover:shadow-md transition">
-                    <div class="text-5xl mb-4">🚚</div>
+                    <div class="text-5xl mb-4"><i class="fas fa-truck text-primary-500"></i></div>
                     <h3 class="font-serif text-xl font-semibold text-brun-900 mb-3">Livraison rapide</h3>
                     <p class="text-brun-600 text-sm leading-relaxed">
                         Livraison gratuite à Antananarivo et environs.
@@ -192,7 +192,7 @@
                         Passion et tradition<br>au cœur de Madagascar
                     </h2>
                     <p class="text-gray-600 leading-relaxed mb-6">
-                        Depuis 2023, FromaMalagas produit des fromages artisanaux sur les Hauts Plateaux
+                        Depuis 2023, FromaGasy produit des fromages artisanaux sur les Hauts Plateaux
                         d'Antananarivo. Inspirés des méthodes fromagères françaises, nous avons adapté
                         nos recettes au terroir malgache unique.
                     </p>
@@ -203,19 +203,19 @@
 
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div class="flex items-center gap-3">
-                            <span class="text-terracotta-500 text-xl">✓</span>
+                            <span class="text-terracotta-500 text-xl"><i class="fas fa-check-circle"></i></span>
                             <span class="text-sm text-gray-700">Lait frais local</span>
                         </div>
                         <div class="flex items-center gap-3">
-                            <span class="text-terracotta-500 text-xl">✓</span>
+                            <span class="text-terracotta-500 text-xl"><i class="fas fa-check-circle"></i></span>
                             <span class="text-sm text-gray-700">Sans conservateurs</span>
                         </div>
                         <div class="flex items-center gap-3">
-                            <span class="text-terracotta-500 text-xl">✓</span>
+                            <span class="text-terracotta-500 text-xl"><i class="fas fa-check-circle"></i></span>
                             <span class="text-sm text-gray-700">Recettes artisanales</span>
                         </div>
                         <div class="flex items-center gap-3">
-                            <span class="text-terracotta-500 text-xl">✓</span>
+                            <span class="text-terracotta-500 text-xl"><i class="fas fa-check-circle"></i></span>
                             <span class="text-sm text-gray-700">Circuit court</span>
                         </div>
                     </div>
@@ -258,7 +258,7 @@
                         <div class="flex items-start gap-4">
                             <div
                                 class="w-10 h-10 bg-fromage-100 rounded-xl flex items-center justify-center text-fromage-600 flex-shrink-0">
-                                🕐
+                                <i class="fas fa-clock"></i>
                             </div>
                             <div>
                                 <h4 class="font-semibold text-cave-900 mb-1">Horaires</h4>
@@ -304,7 +304,7 @@
         </div>
         <div class="relative z-10 max-w-2xl mx-auto px-6 text-center">
 
-            <div class="text-5xl mb-6">🧀</div>
+            <div class="text-5xl mb-6"><i class="fas fa-cheese text-primary-300"></i></div>
 
             {{-- ✅ Titre visible en blanc --}}
             <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-4">

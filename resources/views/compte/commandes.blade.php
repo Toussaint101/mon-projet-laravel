@@ -21,7 +21,7 @@
                 <p class="text-xl font-semibold text-gray-700 mb-2">Aucune commande</p>
                 <p class="text-gray-400 mb-6">Vous n'avez pas encore passé de commande.</p>
                 <a href="{{ route('produits.index') }}"
-                    class="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded-2xl font-semibold transition">
+                    class="bg-primary-500 hover:bg-primary-600 text-white px-8 py-3 rounded-2xl font-semibold transition">
                     Voir la boutique
                 </a>
             </div>
@@ -38,11 +38,11 @@
                                 'annulée' => 'bg-red-100 text-red-600',
                             ];
                             $labels = [
-                                'en_attente' => '⏳ En attente',
-                                'payée' => '💳 Payée',
-                                'expédiée' => '🚚 Expédiée',
-                                'livrée' => '✅ Livrée',
-                                'annulée' => '❌ Annulée',
+                                'en_attente' => '<i class="fas fa-hourglass-half"></i> En attente',
+                                'payée' => '<i class="fas fa-credit-card"></i> Payée',
+                                'expédiée' => '<i class="fas fa-truck"></i> Expédiée',
+                                'livrée' => '<i class="fas fa-box-open"></i> Livrée',
+                                'annulée' => '<i class="fas fa-times-circle"></i> Annulée',
                             ];
                         @endphp
                         <div class="p-6 hover:bg-gray-50 transition">

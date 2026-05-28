@@ -44,9 +44,8 @@ class RegisteredUserController extends Controller
         ]);
 
         event(new Registered($user));
-        Auth::login($user);
 
-        // ← Toujours vers le dashboard client
-        return redirect()->route('compte.dashboard');
+        // ← Redirige vers la page de login pour la connexion manuelle
+        return redirect()->route('login')->with('success', 'Inscription réussie ! Veuillez vous connecter avec vos identifiants.');
     }
 }

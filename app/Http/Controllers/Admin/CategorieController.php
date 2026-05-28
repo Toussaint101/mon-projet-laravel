@@ -43,7 +43,7 @@ class CategorieController extends Controller
 
     public function edit(Category $category): View
     {
-        return view('admin.categories.edit', compact('category'));
+        return view('admin.categories.edit', ['categorie' => $category]);
     }
 
     public function update(UpdateCategorieRequest $request, Category $category): RedirectResponse

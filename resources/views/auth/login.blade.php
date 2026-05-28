@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion - FromaGasy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -21,6 +22,13 @@
 
         {{-- Carte --}}
         <div class="bg-white rounded-3xl shadow-xl p-8">
+
+            {{-- Message de succès --}}
+            @if (session('success'))
+                <div class="bg-green-50 border border-green-200 text-green-700 rounded-2xl px-4 py-3 mb-6 text-sm">
+                    <p>✓ {{ session('success') }}</p>
+                </div>
+            @endif
 
             {{-- Erreurs en français --}}
             @if ($errors->any())

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Finaliser ma commande - FromaMalagas')
+@section('title', 'Finaliser ma commande - FromaGasy')
 
 @section('content')
     <div class="max-w-5xl mx-auto px-6 py-12">
@@ -41,7 +41,7 @@
                             {{-- Nom complet --}}
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">
-                                    Nom complet <span class="text-red-500">*</span>
+                                    Nom complet <span class="text-red-500"></span>
                                 </label>
                                 <input type="text" name="nom_complet" value="{{ old('nom_complet', $user->name ?? '') }}"
                                     required placeholder="Ex : Jean Rakoto"
@@ -51,7 +51,7 @@
                             {{-- Téléphone --}}
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">
-                                    Téléphone <span class="text-red-500">*</span>
+                                    Téléphone <span class="text-red-500"></span>
                                 </label>
                                 <input type="text" name="telephone" value="{{ old('telephone') }}" required
                                     placeholder="Ex : +261 34 00 000 00"
@@ -61,7 +61,7 @@
                             {{-- Adresse --}}
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">
-                                    Adresse de livraison <span class="text-red-500">*</span>
+                                    Adresse de livraison <span class="text-red-500"></span>
                                 </label>
                                 <textarea name="adresse_livraison" rows="4" required placeholder="Rue, quartier, ville..."
                                     class="w-full border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-400 transition">{{ old('adresse_livraison') }}</textarea>
@@ -81,7 +81,8 @@
 
                     {{-- Récapitulatif produits --}}
                     <div class="bg-white rounded-3xl shadow-sm p-8">
-                        <h2 class="text-xl font-bold mb-6">🧀 Récapitulatif de la commande</h2>
+                        <h2 class="text-xl font-bold mb-6"><i class="fas fa-cheese text-primary-500"></i> Récapitulatif de
+                            la commande</h2>
 
                         <div class="space-y-4">
                             @foreach ($items as $item)
@@ -125,13 +126,13 @@
                             </div>
                             <div class="border-t pt-4 flex justify-between text-xl font-bold text-gray-900">
                                 <span>Total</span>
-                                <span class="text-orange-600">{{ number_format($total, 0, ',', ' ') }} Ar</span>
+                                <span class="text-primary-500">{{ number_format($total, 0, ',', ' ') }} Ar</span>
                             </div>
                         </div>
 
                         <button type="submit"
-                            class="w-full bg-orange-600 hover:bg-orange-700 text-white py-5 rounded-2xl font-bold text-lg transition">
-                            ✅ Confirmer la commande
+                            class="w-full bg-primary-500 hover:bg-primary-600 text-white py-5 rounded-2xl font-bold text-lg transition">
+                            <i class="fas fa-check-circle"></i> Confirmer la commande
                         </button>
 
                         <a href="{{ route('panier.index') }}"
