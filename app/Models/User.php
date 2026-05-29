@@ -37,6 +37,18 @@ class User extends Authenticatable
         return $this->hasMany(Commande::class);
     }
 
+    // ✅ Relation contacts (conversations)
+    public function contacts(): HasMany
+    {
+        return $this->hasMany(Contact::class)->orderBy('created_at', 'desc');
+    }
+
+    // ✅ Relation messages
+    public function messages(): HasMany
+    {
+        return $this->hasMany(Message::class);
+    }
+
     // ✅ Helper rôle
     public function isAdmin(): bool
     {

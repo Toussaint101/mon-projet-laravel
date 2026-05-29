@@ -3,6 +3,14 @@
 @section('subtitle', $nonLus . ' message(s) non lu(s)')
 
 @section('content')
+    {{-- Bouton vers les conversations de chat --}}
+    <div class="mb-6">
+        <a href="{{ route('message.list') }}"
+            class="inline-flex items-center gap-2 bg-[#D99018] text-white px-4 py-2 rounded-lg font-semibold hover:bg-[#c87f0f] transition">
+            💬 Gestion des Conversations de Chat
+        </a>
+    </div>
+
     <div class="space-y-3">
         @forelse($contacts as $contact)
             <div class="bg-white rounded-2xl shadow-sm p-6 flex gap-5 {{ $contact->lu ? 'opacity-60' : '' }}">
@@ -29,6 +37,11 @@
                 </div>
 
                 <div class="flex flex-col gap-2 flex-shrink-0">
+                    {{-- Lien vers la conversation --}}
+                    <a href="{{ route('message.show', $contact) }}"
+                        class="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 px-4 py-2 rounded-xl text-xs font-medium transition text-center">
+                        💬 Répondre
+                    </a>
                     @if (!$contact->lu)
                         <form action="{{ route('admin.contacts.lu', $contact) }}" method="POST">
                             @csrf @method('PATCH')

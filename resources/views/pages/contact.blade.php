@@ -56,7 +56,59 @@
                text-white font-semibold py-4 rounded-2xl transition-all text-lg">
                     Envoyer le message
                 </button>
-
+            </form>
         </div>
     </div>
+
+    {{-- Mes conversations (si utilisateur loggé) --}}
+    @auth
+        <div class="bg-gradient-to-b from-gray-50 to-white py-12 border-t border-gray-200">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">📬 Mes Conversations</h2>
+                    <p class="text-gray-600">Consultez l'historique de vos échanges avec FromaGasy</p>
+                </div>
+
+                @php
+                    $myConversations = auth()->user()->contacts()->orderBy('updated_at', 'desc')->get();
+                @endphp
+
+                @if ($myConversations->count() > 0)
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        @foreach ($myConversations as $conv)
+                            <a href="{{ route('message.show', $conv) }}"
+                                class="group bg-white border-2 border-gray-200 hover:border-[#D99018] rounded-xl p-5 transition transform hover:shadow-lg">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="font-bold text-gray-900 group-hover:text-[#D99018] transition">💬 Conversation
+                                    </h3>
+                                    <span
+                                        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
+                                        @if ($conv->status === 'open') bg-green-100 text-green-800
+                                        @else bg-gray-100 text-gray-800 @endif">
+                                        {{ $conv->status === 'open' ? '🟢 Actif' : '⚪ Fermé' }}
+                                    </span>
+                                </div>
+                                <p class="text-sm text-gray-700 line-clamp-2 mb-3 leading-relaxed">{{ $conv->message }}</p>
+                                <div class="flex justify-between items-center text-xs text-gray-500 border-t pt-3">
+                                    <div class="flex items-center gap-1">
+                                        <span>💬</span>
+                                        <span class="font-semibold">{{ $conv->messages->count() }}
+                                            message{{ $conv->messages->count() > 1 ? 's' : '' }}</span>
+                                    </div>
+                                    <span class="text-gray-400">{{ $conv->updated_at->diffForHumans() }}</span>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="bg-white border-2 border-dashed border-gray-300 rounded-xl p-12 text-center">
+                        <div class="text-4xl mb-3">📭</div>
+                        <p class="text-gray-600 font-medium mb-2">Aucune conversation pour le moment</p>
+                        <p class="text-gray-500 text-sm">Envoyez votre premier message ci-dessus pour démarrer une conversation
+                            avec FromaGasy!</p>
+                    </div>
+                @endif
+            </div>
+        </div>
+    @endauth
 @endsection

@@ -17,7 +17,7 @@ use App\Http\Controllers\Admin\CommandeController as AdminCommande;
 use App\Http\Controllers\Admin\ContactController as AdminContact;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\PaymentController;
-
+use App\Http\Controllers\MessageController;
 
 
 // ====================== ROUTES PUBLIQUES ======================
@@ -67,8 +67,22 @@ Route::middleware('auth')->prefix('compte')->name('compte.')->group(function () 
     Route::patch('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password');
 });
 
+// ====================== MESSAGES (CHAT) ======================
+Route::middleware('auth')->prefix('messages')->name('message.')->group(function () {
+    // Afficher une conversation
+    Route::get('/conversation/{contact}', [MessageController::class, 'show'])->name('show');
 
-// ====================== ADMIN ======================
+    // Envoyer un message (AJAX)
+    Route::post('/{contact}', [MessageController::class, 'store'])->name('store');
+
+    // Charger les messages (polling)
+    Route::get('/{contact}/load', [MessageController::class, 'getMessages'])->name('load');
+
+    // Admin : liste des conversations
+    Route::get('/', [MessageController::class, 'listConversations'])->middleware('admin')->name('list');
+});
+
+
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
